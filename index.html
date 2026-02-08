@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You are my lovely looz 💗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(180deg,#ffe3ef,#fff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    direction:rtl;
+}
+
+.box{
+    width:92%;
+    max-width:380px;
+    background:#fff;
+    border-radius:28px;
+    padding:22px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+h2{color:#ff4f9a}
+
+.user-fixed{
+    color:#777;
+    margin-bottom:15px;
+}
+
+/* صورة صفحة الباسورد */
+.login-image{
+    max-width:240px;
+    margin:10px auto 16px;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(255,79,154,.35);
+}
+
+.login-image img{
+    width:100%;
+    display:block;
+}
+
+/* الباسورد */
+.pass-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+.pass-wrap input{
+    width:70px;
+    padding:14px;
+    font-size:22px;
+    text-align:center;
+    border-radius:16px;
+    border:1px solid #ddd;
+}
+
+.pass-wrap span{
+    font-size:26px;
+    color:#ff4f9a;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:18px;
+    border:none;
+    border-radius:16px;
+    background:#ff4f9a;
+    color:#fff;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.content{display:none}
+
+/* كروت الكلام */
+.love-card{
+    background:#fff5fa;
+    border-radius:18px;
+    padding:14px;
+    margin-bottom:12px;
+    box-shadow:0 6px 15px rgba(255,79,154,.2);
+}
+
+/* قلب الأغنية */
+.music-wrap{
+    margin:18px 0;
+}
+
+.heart{
+    width:120px;
+    height:120px;
+    position:relative;
+    margin:0 auto;
+    cursor:pointer;
+}
+
+.half{
+    width:60px;
+    height:100px;
+    background:#ff4f9a;
+    border-radius:60px 60px 0 0;
+    position:absolute;
+    top:20px;
+    transition:.5s;
+}
+
+.left{left:0;transform:rotate(-45deg);transform-origin:100% 100%}
+.right{right:0;transform:rotate(45deg);transform-origin:0 100%}
+
+.heart.open .left{transform:rotate(-45deg) translateX(-25px)}
+.heart.open .right{transform:rotate(45deg) translateX(25px)}
+
+.play-btn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#fff;
+    color:#ff4f9a;
+    font-size:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحة الباسورد -->
+<div class="box" id="login">
+    <h2>💗 دخول خاص 💗</h2>
+
+    <div class="login-image">
+        <img src="image.jpg" alt="login">
+    </div>
+
+    <div class="user-fixed">You are my lovely looz</div>
+
+    <div class="pass-wrap">
+        <input id="p1" maxlength="2" oninput="moveNext(this,'p2')">
+        <span>/</span>
+        <input id="p2" maxlength="1">
+    </div>
+
+    <button onclick="login()">دخول</button>
+</div>
+
+<!-- الصفحة الخاصة -->
+<div class="box content" id="content">
+    <h2>You are my lovely looz 🌸</h2>
+
+    <div class="love-card">إنتِ مش لحظة حلوة… إنتِ إحساس ثابت.</div>
+    <div class="love-card">وجودك بيخلّي أي حاجة ناقصة تكمل.</div>
+
+    <!-- الأغنية في النص -->
+    <div class="music-wrap">
+        <div class="heart" onclick="toggleMusic()">
+            <div class="half left"></div>
+            <div class="half right"></div>
+            <div class="play-btn" id="icon">▶</div>
+        </div>
+    </div>
+
+    <div class="love-card">في زحمة الدنيا، إنتِ الهدوء.</div>
+    <div class="love-card">ضحكتك بتصلّح يوم كامل.</div>
+    <div class="love-card">وأي حكاية حلوة لازم تبدأ باسمك.</div>
+
+    <audio id="song">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+function moveNext(el,next){
+    if(el.value.length===2){
+        document.getElementById(next).focus();
+    }
+}
+
+function login(){
+    const pass = p1.value + p2.value;
+    if(pass==="174"){
+        login.style.display="none";
+        content.style.display="block";
+    }else{
+        alert("الباسورد غلط 💔");
+    }
+}
+
+let playing=false;
+function toggleMusic(){
+    const song=document.getElementById("song");
+    const heart=document.querySelector(".heart");
+    const icon=document.getElementById("icon");
+
+    if(!playing){
+        song.play();
+        heart.classList.add("open");
+        icon.innerText="⏸";
+    }else{
+        song.pause();
+        heart.classList.remove("open");
+        icon.innerText="▶";
+    }
+    playing=!playing;
+}
+</script>
+
+</body>
+</html>
